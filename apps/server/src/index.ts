@@ -2,6 +2,7 @@ import { auth } from "@alugua/auth";
 import { env } from "@alugua/env/server";
 import fastifyCors from "@fastify/cors";
 import Fastify from "fastify";
+import { propertyRoutes } from "./modules/properties";
 
 const baseCorsConfig = {
   origin: env.CORS_ORIGIN,
@@ -16,6 +17,8 @@ const fastify = Fastify({
 });
 
 fastify.register(fastifyCors, baseCorsConfig);
+fastify.register(propertyRoutes);
+
 
 fastify.route({
   method: ["GET", "POST"],
