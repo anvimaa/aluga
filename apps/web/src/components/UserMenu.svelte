@@ -1,26 +1,25 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth-client';
-	import { goto } from '$app/navigation';
+	import { authClient } from "$lib/auth-client";
+	import { goto } from "$app/navigation";
 
 	const sessionQuery = authClient.useSession();
 
 	async function handleSignOut() {
 		await authClient.signOut({
-		fetchOptions: {
-			onSuccess: () => {
-				goto('/');
+			fetchOptions: {
+				onSuccess: () => {
+					goto("/");
+				},
+				onError: (error) => {
+					console.error("Sign out failed:", error);
+				},
 			},
-			onError: (error) => {
-				console.error('Sign out failed:', error);
-			}
-		}
 		});
 	}
 
 	function goToLogin() {
-		goto('/login');
+		goto("/login");
 	}
-
 </script>
 
 <div class="relative">
@@ -29,8 +28,11 @@
 	{:else if $sessionQuery.data?.user}
 		{@const user = $sessionQuery.data.user}
 		<div class="flex items-center gap-3">
-			<span class="text-sm text-neutral-300 hidden sm:inline" title={user.email}>
-				{user.name || user.email?.split('@')[0] || 'User'}
+			<span
+				class="text-sm text-neutral-300 hidden sm:inline"
+				title={user.email}
+			>
+				{user.name || user.email?.split("@")[0] || "User"}
 			</span>
 			<button
 				onclick={handleSignOut}
