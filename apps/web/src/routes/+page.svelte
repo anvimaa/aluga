@@ -2,10 +2,20 @@
    import Hero from "@/components/Hero.svelte";
    import PropertyCard from "@/components/PropertyCard.svelte";
    import Categories from "@/components/Categories.svelte";
-   import { PROPERTIES } from "@/data";
+   import type { Property } from "@/data";
 
    // Use shared data
-   const featuredProperties = PROPERTIES;
+   let featuredProperties: Property[] = $state([]);
+
+   async function getProperties() {
+      const response = await fetch("http://localhost:3000/api/properties");
+      const data = await response.json();
+      featuredProperties = data.data as Property[];
+   }
+
+   $effect(() => {
+      getProperties();
+   });
 </script>
 
 <Hero />

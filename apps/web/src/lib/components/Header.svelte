@@ -3,7 +3,9 @@
 
 	const links = [
 		{ to: "/", label: "Início" },
-		{ to: "/dashboard", label: "Dashboard" },
+		{ to: "/properties", label: "Imóveis" },
+		{ to: "/about", label: "Sobre" },
+		{ to: "/contact", label: "Contacto" },
 	];
 </script>
 

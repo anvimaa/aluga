@@ -1,7 +1,7 @@
 <script lang="ts">
     import BookingWidget from "@/components/BookingWidget.svelte";
     let { data } = $props();
-    let { property } = data;
+    let { property } = $derived(data);
 </script>
 
 <div class="container mx-auto px-4 py-6 md:px-6 min-h-screen">
