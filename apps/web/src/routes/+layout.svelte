@@ -1,7 +1,8 @@
 <script lang="ts">
 	import "../app.css";
-	import Header from "../components/Header.svelte";
+	import Header from "@/components/Header.svelte";
 	import { ModeWatcher } from "mode-watcher";
+	import Footer from "@/components/Footer.svelte";
 
 	const { children } = $props();
 </script>
@@ -12,5 +13,6 @@
 	<Header />
 	<main class="overflow-y-auto">
 		{@render children()}
+		<Footer />
 	</main>
 </div>

@@ -1,7 +1,5 @@
 <script lang="ts">
-    import BookingWidget from "../../../components/BookingWidget.svelte";
-    import Footer from "../../../components/Footer.svelte";
-
+    import BookingWidget from "@/components/BookingWidget.svelte";
     let { data } = $props();
     let { property } = data;
 </script>
@@ -243,5 +241,3 @@
         </div>
     </div>
 </div>
-
-<Footer />

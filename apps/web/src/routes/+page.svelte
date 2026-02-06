@@ -1,9 +1,8 @@
 <script lang="ts">
-   import Hero from "../components/Hero.svelte";
-   import PropertyCard from "../components/PropertyCard.svelte";
-   import Categories from "../components/Categories.svelte";
-   import Footer from "../components/Footer.svelte";
-   import { PROPERTIES } from "$lib/data";
+   import Hero from "@/components/Hero.svelte";
+   import PropertyCard from "@/components/PropertyCard.svelte";
+   import Categories from "@/components/Categories.svelte";
+   import { PROPERTIES } from "@/data";
 
    // Use shared data
    const featuredProperties = PROPERTIES;
@@ -50,11 +49,12 @@
    </div>
 
    <div class="flex justify-center">
-      <button
+      <a
+         href="/properties"
          class="rounded-xl border-2 border-gray-900 dark:border-gray-100 bg-transparent px-8 py-3 font-semibold text-gray-900 dark:text-gray-100 transition-colors hover:bg-gray-50 dark:hover:bg-gray-100 dark:hover:text-gray-900"
       >
          Ver todas as casas
-      </button>
+      </a>
    </div>
 </div>
 
@@ -208,5 +208,3 @@
       </div>
    </div>
 </div>
-
-<Footer />

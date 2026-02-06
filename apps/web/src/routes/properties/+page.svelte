@@ -1,6 +1,6 @@
 <script lang="ts">
-    import Categories from "../../components/Categories.svelte";
-    import PropertyCard from "../../components/PropertyCard.svelte";
+    import Categories from "@/components/Categories.svelte";
+    import PropertyCard from "@/components/PropertyCard.svelte";
     import { PROPERTIES } from "$lib/data";
 </script>
 
