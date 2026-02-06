@@ -47,7 +47,7 @@ fastify.route({
 });
 
 fastify.get("/", async () => {
-  return "OK";
+  return "ALUGUA SERVER OK";
 });
 
 fastify.listen({ port: 3000 }, (err) => {
